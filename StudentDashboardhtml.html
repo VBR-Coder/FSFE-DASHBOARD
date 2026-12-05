@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section14 Dashboard - Using HTML, CSS and DOM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f7;
+            color: #112;
+            line-height: 1.6;
+        }
+
+        header {
+            background-image: url("img.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 300px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #ff11ff;
+            padding: 5px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #44444a;
+            padding: 5px;
+            text-align: center;
+        }
+
+        nav a {
+            color: pink;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #012345;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 25px auto;
+        }
+
+        .card {
+            background-color: yellow;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(1, 2, 2, 0.3);
+        }
+
+        h2 {
+            color: #137342;
+            margin-bottom: 10px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .profile img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(20px, 1fr));
+            gap: 25px;
+        }
+
+        .stat {
+            background-color: #e1efff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .stat h3 {
+            font-size: 28px;
+            color: #24558a;
+        }
+
+        input, select, button {
+            padding: 5px;
+            margin: 5px 0;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        input, select {
+            width: 100%;
+        }
+
+        button {
+            background-color: #99598a;
+            color: green;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: red;
+        }
+
+        button:focus-visible {
+            outline: 2px solid green;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #99977a;
+            color: green;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #eef4fa;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 5px;
+            gap: 10px;
+        }
+
+        .task-item span {
+            overflow-wrap: anywhere;
+        }
+
+        .extra-input {
+            display: none;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .dark-mode {
+            background-color: #18212b;
+            color: white;
+        }
+
+        .dark-mode .card {
+            background-color: #293746;
+            color: blue;
+        }
+
+        .dark-mode h2 {
+            color: #9ecbff;
+        }
+
+        footer {
+            background-color: #173b67;
+            color: green;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .student-form-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            align-items: center;
+        }
+
+        .student-form-buttons button {
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>V.Bhavishya - Dashboard</h1>
+        <p>Demonstration of HTML, CSS and JavaScript DOM</p>
+        <p>Roll No: 26200300173</p>
+        <p>Email-Id: bhavishyav998@gmail.com</p>
+        <p>
+            Visit the official
+            <a href="https://www.klh.edu.in" target="_blank">KLH Website</a>
+            for extensive documentation.
+        </p>
+    </header>
+
+    <nav>
+        <a href="#profile">Profile</a>
+        <a href="#statistics">Statistics</a>
+        <a href="#students">Students</a>
+        <a href="#tasks">Tasks</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- STUDENT PROFILE -->
+        <section id="profile" class="card">
+
+            <h2>Student Profile</h2>
+
+            <div class="profile">
+
+                <img src="https://placehold.co/110x110?text=Student"
+                     alt="Student profile image">
+
+                <div>
+                    <h3 id="studentName">Student Name: Dr.G.Sudhakar</h3>
+
+                    <p id="studentId">Student ID: 26200XXXXX</p>
+
+                    <p id="sectionId">Section: 14</p>
+
+                    <p id="deptId">
+                        Department: Computer Science and Engineering
+                    </p>
+
+                    <p id="profileInstitution">
+                        Institution: K L Deemed to be University
+                    </p>
+                </div>
+
+            </div>
+
+            <button onclick="changeName()">Change Name</button>
+
+            <button onclick="changeId()">Change ID</button>
+
+            <button onclick="changeSection()">Change Section</button>
+
+            <button onclick="changedept()">Change Dept</button>
+
+            <button type="button" onclick="showProfileInstitution()">
+                Institution
+            </button>
+
+            <div id="profileInstitutionBox" class="extra-input">
+                <input type="text" id="profileInstitutionInput"
+                       placeholder="Enter Institution Name">
+
+                <button type="button" onclick="saveProfileInstitution()">
+                    Save Institution
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ACADEMIC STATISTICS -->
+        <section id="statistics" class="card">
+
+            <h2>Academic Statistics</h2>
+
+            <div class="grid">
+
+                <div class="stat">
+                    <h3 id="totalStudents">120</h3>
+                    <p>Total Students</p>
+                </div>
+
+                <div class="stat">
+                    <h3>8.5</h3>
+                    <p>Average GPA</p>
+                </div>
+
+                <div class="stat">
+                    <h3>95%</h3>
+                    <p>Attendance</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STUDENT INFORMATION TABLE -->
+        <section id="students" class="card">
+
+            <h2>Student Information</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Institution</th>
+                        <th>Section</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+
+                    <tr>
+                        <td>101</td>
+                        <td>Rahul</td>
+                        <td>CSE</td>
+                        <td>K L Deemed to be University</td>
+                        <td>14</td>
+                    </tr>
+
+                    <tr>
+                        <td>102</td>
+                        <td>Priya</td>
+                        <td>CSE</td>
+                        <td>K L Deemed to be University</td>
+                        <td>14</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- ADD NEW STUDENT -->
+        <section class="card">
+
+            <h2>Add New Student</h2>
+
+            <form id="studentForm">
+
+                <input type="text" id="newName"
+                       placeholder="Enter Student Name" required>
+
+                <div id="newIdBox" class="extra-input">
+                    <input type="number" id="newId"
+                           placeholder="Enter Student ID">
+                </div>
+
+                <div id="newDepartmentBox" class="extra-input">
+                    <select id="newDepartment">
+                        <option value="CSE">Computer Science</option>
+                        <option value="ECE">Electronics</option>
+                        <option value="IT">Information Technology</option>
+                    </select>
+                </div>
+
+                <div id="newSectionBox" class="extra-input">
+                    <input type="text" id="newSection"
+                           placeholder="Enter Section">
+                </div>
+
+                <div id="newInstitutionBox" class="extra-input">
+                    <input type="text" id="newInstitution"
+                           placeholder="Enter Institution Name">
+                </div>
+
+                <div class="student-form-buttons">
+
+                    <button type="submit">Add Student</button>
+
+                    <button type="button" onclick="showNewId()">
+                        Add ID
+                    </button>
+
+                    <button type="button" onclick="showNewDepartment()">
+                        Add Dept
+                    </button>
+
+                    <button type="button" onclick="showNewSection()">
+                        Add Section
+                    </button>
+
+                    <button type="button" onclick="showNewInstitution()">
+                        Add Institution
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- TASK MANAGEMENT -->
+        <section id="tasks" class="card">
+
+            <h2>Task Management</h2>
+
+            <input type="text" id="taskInput"
+                   placeholder="Enter a new task">
+
+            <button onclick="addTask()">Add Task</button>
+
+            <div id="taskList"></div>
+
+        </section>
+
+        <!-- DISPLAY SETTINGS -->
+        <section class="card">
+
+            <h2>Display Settings</h2>
+
+            <button id="themeButton">
+                Dark mode / Light mode
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>HTML, CSS and DOM Practical Project | Web Technologies</p>
+
+        <p>Developed for Academic Demonstration</p>
+
+        <p>
+            By Dr.G.Sudhakar, Professor,
+            Department of CSE, KLH Deemed to be University
+        </p>
+    </footer>
+
+    <script>
+
+        // CHANGE STUDENT NAME
+        function changeName() {
+
+            let name = prompt("Enter the new student name:");
+
+            if (name && name.trim() !== "") {
+
+                document.getElementById("studentName").textContent =
+                    "Student Name: " + name.trim();
+            }
+        }
+
+        // CHANGE STUDENT ID
+        function changeId() {
+
+            let Id = prompt("Enter the new student ID:");
+
+            if (Id && Id.trim() !== "") {
+
+                document.getElementById("studentId").textContent =
+                    "Student Id: " + Id.trim();
+            }
+        }
+
+        // CHANGE SECTION
+        function changeSection() {
+
+            let section = prompt("Enter the new student Section:");
+
+            if (section && section.trim() !== "") {
+
+                document.getElementById("sectionId").textContent =
+                    "Section: " + section.trim();
+            }
+        }
+
+        // CHANGE DEPARTMENT
+        function changedept() {
+
+            let dept = prompt("Enter the new Department Name:");
+
+            if (dept && dept.trim() !== "") {
+
+                document.getElementById("deptId").textContent =
+                    "Dept: " + dept.trim();
+            }
+        }
+
+        // STUDENT PROFILE INSTITUTION
+        function showProfileInstitution() {
+
+            const box = document.getElementById("profileInstitutionBox");
+
+            box.style.display =
+                box.style.display === "block" ? "none" : "block";
+        }
+
+        function saveProfileInstitution() {
+
+            const value = document.getElementById(
+                "profileInstitutionInput"
+            ).value.trim();
+
+            if (value) {
+
+                document.getElementById("profileInstitution").textContent =
+                    "Institution: " + value;
+
+                document.getElementById(
+                    "profileInstitutionBox"
+                ).style.display = "none";
+
+            } else {
+
+                alert("Please enter an institution name.");
+            }
+        }
+
+        // ADD NEW STUDENT BUTTONS
+
+        function showNewId() {
+
+            const box = document.getElementById("newIdBox");
+
+            box.style.display =
+                box.style.display === "block" ? "none" : "block";
+        }
+
+        function showNewDepartment() {
+
+            const box = document.getElementById("newDepartmentBox");
+
+            box.style.display =
+                box.style.display === "block" ? "none" : "block";
+        }
+
+        function showNewInstitution() {
+
+            const box = document.getElementById("newInstitutionBox");
+
+            box.style.display =
+                box.style.display === "block" ? "none" : "block";
+        }
+
+        function showNewSection() {
+
+            const box = document.getElementById("newSectionBox");
+
+            box.style.display =
+                box.style.display === "block" ? "none" : "block";
+        }
+
+        // ADD STUDENT FORM
+        document.getElementById("studentForm").addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                let id = document.getElementById("newId").value.trim();
+
+                let name = document.getElementById("newName").value.trim();
+
+                let department = document.getElementById(
+                    "newDepartment"
+                ).value;
+
+                let institution = document.getElementById(
+                    "newInstitution"
+                ).value.trim();
+
+                let section = document.getElementById(
+                    "newSection"
+                ).value.trim();
+
+                if (
+                    document.getElementById("newIdBox").style.display !== "block"
+                    || !id
+                ) {
+
+                    alert("Please click the ID button and enter the student ID.");
+                    return;
+                }
+
+                if (
+                    document.getElementById("newInstitutionBox").style.display === "block"
+                    && !institution
+                ) {
+
+                    alert("Please enter the institution name.");
+                    return;
+                }
+
+                if (
+                    document.getElementById("newSectionBox").style.display === "block"
+                    && !section
+                ) {
+
+                    alert("Please enter the section.");
+                    return;
+                }
+
+                if (!id || !name) {
+
+                    alert("Please enter all student details.");
+                    return;
+                }
+
+                let table = document.getElementById("studentTable");
+
+                let row = document.createElement("tr");
+
+                [id, name, department, institution || "-", section || "-"]
+                    .forEach(function(value) {
+
+                        let cell = document.createElement("td");
+
+                        cell.textContent = value;
+
+                        row.appendChild(cell);
+                    });
+
+                table.appendChild(row);
+
+                document.getElementById("totalStudents").textContent =
+                    Number(
+                        document.getElementById("totalStudents").textContent
+                    ) + 1;
+
+                document.getElementById("studentForm").reset();
+
+                document.getElementById("newIdBox").style.display = "none";
+
+                document.getElementById("newInstitutionBox").style.display = "none";
+
+                document.getElementById("newSectionBox").style.display = "none";
+
+                alert("Student added successfully!");
+
+            }
+        );
+
+        // ADD TASK
+        function addTask() {
+
+            let input = document.getElementById("taskInput");
+
+            let task = input.value.trim();
+
+            if (task === "") {
+
+                alert("Please enter a task.");
+                return;
+            }
+
+            let taskItem = document.createElement("div");
+
+            taskItem.className = "task-item";
+
+            let taskText = document.createElement("span");
+
+            taskText.textContent = task;
+
+            taskText.addEventListener("click", function() {
+
+                taskText.classList.toggle("completed");
+
+            });
+
+            let deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+
+            deleteButton.addEventListener("click", function() {
+
+                taskItem.remove();
+
+            });
+
+            taskItem.appendChild(taskText);
+
+            taskItem.appendChild(deleteButton);
+
+            document.getElementById("taskList").appendChild(taskItem);
+
+            input.value = "";
+        }
+
+        // DARK MODE / LIGHT MODE
+        document.getElementById("themeButton").addEventListener(
+            "click",
+            function() {
+
+                document.body.classList.toggle("dark-mode");
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
